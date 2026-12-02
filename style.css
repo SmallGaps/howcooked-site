@@ -1,0 +1,33 @@
+:root { --mono: "IBM Plex Mono"; --bg: #f8f9f9; --ink: #0b0b0b; --dim: #5e6164; --draw: rgba(0,0,0,.2); --yolk: #f2c21a; --line: #d6d8da; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a0a0a; --ink: #f3f3f1; --dim: #9ea1a4; --draw: rgba(255,255,255,.26); --yolk: #d9ac12; --line: #2c2d2f; } }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--mono), ui-monospace, monospace; }
+  ::selection { background: var(--yolk); color: #0b0b0b; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--yolk); text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid var(--yolk); outline-offset: 3px; }
+  main { max-width: 72ch; padding: 56px 24px 0; margin: 0 auto; position: relative; z-index: 1; }
+  .name { color: var(--dim); font-size: 14px; }
+  .name a { display: inline-block; padding: 12px 0; }
+  h1 { font-size: clamp(40px, 11vw, 64px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin: 18px 0 22px; }
+  .lede { font-size: 18px; font-weight: 700; line-height: 1.45; max-width: 46ch; text-wrap: balance; }
+  h2 { font-size: 18px; font-weight: 700; margin: 46px 0 10px; }
+  p, li { text-wrap: pretty; }
+  p + p { margin-top: 12px; }
+  ul { list-style: none; padding: 0; margin: 12px 0; }
+  li { padding-left: 2ch; text-indent: -2ch; margin-top: 6px; }
+  li::before { content: "> "; color: var(--dim); white-space: pre; }
+  .dim { color: var(--dim); }
+  footer { color: var(--dim); font-size: 14px; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .pan { display: block; width: min(100%, 520px); margin: 8px auto 0; padding: 0 0 28px; box-sizing: content-box; }
+  .pan .steam path { animation: rise 5s ease-in-out infinite alternate; }
+  .pan .steam path:nth-child(2) { animation-delay: -1.6s; } .pan .steam path:nth-child(3) { animation-delay: -3.1s; }
+  @keyframes rise { from { transform: translateY(4px); opacity: .5; } to { transform: translateY(-4px); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .pan .steam path { animation: none; } }
+  .links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .links a { display: inline-block; padding: 12px 0; }
+  .home main { text-align: center; }
+  .home .lede { margin: 0 auto; }
+  .home .links { justify-content: center; margin-top: 28px; }
+  .home footer { text-align: center; }
